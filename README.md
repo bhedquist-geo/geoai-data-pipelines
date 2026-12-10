@@ -42,6 +42,8 @@ Earth Engine (rasters) → BigQuery / Databricks (optional) → DuckDB / MotherD
 
 ## What the notebooks cover
 
+The list below describes Option B (cloud). Option A covers the same bronze, silver and gold stages in a local, in-memory DuckDB, then adds a "Try your own town" section where you enter a longitude and latitude and follow that county through every stage.
+
 1. Where each tool fits (Earth Engine, BigQuery, Databricks, DuckDB, MotherDuck)
 2. Earth Engine: reducing imagery to a county-level table (reference code)
 3. Creating an isolated demo database in MotherDuck
@@ -55,7 +57,7 @@ Earth Engine (rasters) → BigQuery / Databricks (optional) → DuckDB / MotherD
 
 | Part | Status |
 |---|---|
-| Option A: all cells (open DuckDB notebook) | Not yet run end to end. Report any issues |
+| Option A: all cells (open DuckDB notebook) | Run end to end on December 10, 2026, in Google Colab, including the "Try your own town" section (Kingsville and Lubbock tested) |
 | Option B: MotherDuck steps (sections 3 to 6) | SQL run successfully on a MotherDuck account, October 2026 |
 | Option B: Python cells (connect, GeoParquet export, map) | Not yet run end to end. Report any issues |
 | Option B: Earth Engine export (section 2) | Reference code only. Check against current Earth Engine docs |
