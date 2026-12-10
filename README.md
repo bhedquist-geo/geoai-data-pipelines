@@ -1,13 +1,14 @@
 # GeoAI Data Pipelines: Open Teaching Notebooks
 
-Hands-on notebooks showing where DuckDB fits in a GeoAI workflow. The repo has two options, so you can start with no accounts at all.
+Hands-on notebooks showing where DuckDB fits in a GeoAI workflow. The repo has three notebooks, so you can start with no accounts at all.
 
 | Option | Notebook | What you need |
 |---|---|---|
 | **A. Open source only** | `geoai_open_duckdb_pipeline.ipynb` | DuckDB and open data. No accounts, no tokens, no paid services |
 | **B. Cloud version** | `geoai_motherduck_pipeline.ipynb` | Free MotherDuck account. Optional: Earth Engine and BigQuery |
+| **C. Real data (Overture buildings)** | `geoai_overture_medallion_pipeline.ipynb` | DuckDB and an internet connection. No accounts, no tokens, no paid services |
 
-Start with Option A. Move to Option B when you want shared, cloud-hosted databases or a real Earth Engine / BigQuery export.
+Start with Option A. Move to Option B when you want shared, cloud-hosted databases or a real Earth Engine / BigQuery export. Option C keeps the open-source-only rules of Option A but starts from real data: Overture Maps building footprints read from a public S3 bucket, with explicit quality gates in the silver layer.
 
 **Core idea:** keep large imagery in raster tools (Google Earth Engine, COG, Zarr). Reduce it to vector and tabular results (zonal statistics, point samples, features). Then use SQL for joins, validation, aggregation and sharing.
 
@@ -22,12 +23,15 @@ Earth Engine (rasters) → BigQuery / Databricks (optional) → DuckDB / MotherD
 |---|---|
 | `geoai_open_duckdb_pipeline.ipynb` | Option A: open-source-only pipeline (DuckDB, local, no credentials) |
 | `geoai_motherduck_pipeline.ipynb` | Option B: the MotherDuck / Earth Engine / BigQuery notebook (26 cells, no saved outputs) |
+| `geoai_overture_medallion_pipeline.ipynb` | Option C: Overture buildings from public S3 through bronze, silver (gates that stop the pipeline) and gold (DuckDB, local, no credentials) |
 | `.gitignore` | Blocks credentials, keys, tokens and local data files from being committed |
 | `.pre-commit-config.yaml` | Automatically clears notebook outputs before each commit (see below) |
 
 ## What you need
 
 **Option A (open source only):** Python 3.10+ with `duckdb`, `geopandas`, `matplotlib`, `pyarrow`. Nothing else.
+
+**Option C (Overture buildings):** the same packages as Option A and an internet connection (tested with DuckDB 1.3.2, the Colab default; not yet tested on 2.x) (DuckDB reads the data directly from a public S3 bucket; no AWS account is needed).
 
 **Option B (cloud):**
 
@@ -57,17 +61,18 @@ The list below describes Option B (cloud). Option A covers the same bronze, silv
 
 | Part | Status |
 |---|---|
+| Option C: all cells (Overture notebook) | Run end to end on December 10, 2026, in Google Colab with DuckDB 1.3.2 (release 2026-11-18.0, Kingsville study area, 17,804 buildings, all gates passed). Both failure tests also run: `BREAK = "swap"` and `BREAK = "nulls"` each stopped silver at the gates, as designed |
 | Option A: all cells (open DuckDB notebook) | Run end to end on December 10, 2026, in Google Colab, including the "Try your own town" section (Kingsville and Lubbock tested) |
 | Option B: MotherDuck steps (sections 3 to 6) | SQL run successfully on a MotherDuck account, October 2026 |
 | Option B: Python cells (connect, GeoParquet export, map) | Run end to end on December 10, 2026, in Google Colab with DuckDB 2.0.1 |
 | Option B: Earth Engine export (section 2) | Reference code only. Check against current Earth Engine docs |
 | Option B: BigQuery / Databricks attach (section 4c) | Optional and untested. Community extension support may differ between local DuckDB and MotherDuck |
 
-## Important: the data is synthetic
+## Important: Options A and B use synthetic data
 
-In both notebooks, the monthly NDVI and precipitation values are a **synthetic stand-in** (tagged `SYNTHETIC_DEMO`) so the notebook runs without Earth Engine access. They follow a simple west-to-east gradient and a seasonal cycle. **They are not real measurements and should not be used for analysis.** Replace section 4b with a real export when you are ready.
+Option C uses real Overture Maps data (see the notebook for the release and the attribution and licensing link). In Options A and B, the monthly NDVI and precipitation values are a **synthetic stand-in** (tagged `SYNTHETIC_DEMO`) so the notebook runs without Earth Engine access. They follow a simple west-to-east gradient and a seasonal cycle. **They are not real measurements and should not be used for analysis.** Replace section 4b with a real export when you are ready.
 
-County polygons come from a public GeoJSON file of US counties, filtered to Texas (254 counties).
+County polygons (all three notebooks) come from a public GeoJSON file of US counties, filtered to Texas (254 counties).
 
 ## Credentials and privacy
 

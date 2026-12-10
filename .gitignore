@@ -69,3 +69,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Gate reports and other local run outputs (Option C)
+outputs/
