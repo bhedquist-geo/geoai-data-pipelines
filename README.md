@@ -31,7 +31,7 @@ Earth Engine (rasters) → BigQuery / Databricks (optional) → DuckDB / MotherD
 
 **Option B (cloud):**
 
-- Python 3.10+ with `duckdb`, `geopandas`, `matplotlib`, `pyarrow`
+- Python 3.10+ with `duckdb` 2.0.1 or newer (MotherDuck requires a matching version), `geopandas`, `matplotlib`, `pyarrow`
 - A free [MotherDuck](https://motherduck.com) account and an access token, set as an environment variable (never paste it into the notebook):
 
   ```bash
@@ -59,7 +59,7 @@ The list below describes Option B (cloud). Option A covers the same bronze, silv
 |---|---|
 | Option A: all cells (open DuckDB notebook) | Run end to end on December 10, 2026, in Google Colab, including the "Try your own town" section (Kingsville and Lubbock tested) |
 | Option B: MotherDuck steps (sections 3 to 6) | SQL run successfully on a MotherDuck account, October 2026 |
-| Option B: Python cells (connect, GeoParquet export, map) | Not yet run end to end. Report any issues |
+| Option B: Python cells (connect, GeoParquet export, map) | Run end to end on December 10, 2026, in Google Colab with DuckDB 2.0.1 |
 | Option B: Earth Engine export (section 2) | Reference code only. Check against current Earth Engine docs |
 | Option B: BigQuery / Databricks attach (section 4c) | Optional and untested. Community extension support may differ between local DuckDB and MotherDuck |
 
