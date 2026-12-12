@@ -31,7 +31,7 @@ Earth Engine (rasters) → BigQuery / Databricks (optional) → DuckDB / MotherD
 
 **Option A (open source only):** Python 3.10+ with `duckdb`, `geopandas`, `matplotlib`, `pyarrow`. Nothing else.
 
-**Option C (Overture buildings):** the same packages as Option A and an internet connection (tested with DuckDB 1.3.2, the Colab default; not yet tested on 2.x) (DuckDB reads the data directly from a public S3 bucket; no AWS account is needed).
+**Option C (Overture buildings):** the same packages as Option A, an internet connection and `duckdb` 2.0.1 (tested; the notebook stops with a clear message on older versions) (DuckDB reads the data directly from a public S3 bucket; no AWS account is needed).
 
 **Option B (cloud):**
 
@@ -61,7 +61,7 @@ The list below describes Option B (cloud). Option A covers the same bronze, silv
 
 | Part | Status |
 |---|---|
-| Option C: all cells (Overture notebook) | Run end to end on December 10, 2026, in Google Colab with DuckDB 1.3.2 (release 2026-11-18.0, Kingsville study area, 17,804 buildings, all gates passed). Both failure tests also run: `BREAK = "swap"` and `BREAK = "nulls"` each stopped silver at the gates, as designed |
+| Option C: all cells (Overture notebook) | Run end to end on December 11, 2026, in Google Colab with DuckDB 2.0.1 (release 2026-11-18.0, Kingsville study area, 17,804 buildings, all 8 gates passed). Both failure tests run on December 12, 2026: `BREAK = "swap"` stopped silver at `inside_study_area` and `area_rows_reached`, and `BREAK = "nulls"` stopped it at `null_or_empty_geometry`, as designed. Needs DuckDB 2.x; not retested on 1.3.2 |
 | Option A: all cells (open DuckDB notebook) | Run end to end on December 10, 2026, in Google Colab, including the "Try your own town" section (Kingsville and Lubbock tested) |
 | Option B: MotherDuck steps (sections 3 to 6) | SQL run successfully on a MotherDuck account, October 2026 |
 | Option B: Python cells (connect, GeoParquet export, map) | Run end to end on December 10, 2026, in Google Colab with DuckDB 2.0.1 |
