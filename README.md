@@ -2,11 +2,17 @@
 
 Hands-on notebooks showing where DuckDB fits in a GeoAI workflow. The repo has three notebooks, so you can start with no accounts at all.
 
-| Option | Notebook | What you need |
-|---|---|---|
-| **A. Open source only** | `geoai_open_duckdb_pipeline.ipynb` | DuckDB and open data. No accounts, no tokens, no paid services |
-| **B. Cloud version** | `geoai_motherduck_pipeline.ipynb` | Free MotherDuck account. Optional: Earth Engine and BigQuery |
-| **C. Real data (Overture buildings)** | `geoai_overture_medallion_pipeline.ipynb` | DuckDB and an internet connection. No accounts, no tokens, no paid services |
+| Option | Notebook | What you need | Run it |
+|---|---|---|---|
+| **A. Open source only** | `geoai_open_duckdb_pipeline.ipynb` | DuckDB and open data. No accounts, no tokens, no paid services | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bhedquist-geo/geoai-data-pipelines/blob/main/geoai_open_duckdb_pipeline.ipynb) |
+| **B. Cloud version** | `geoai_motherduck_pipeline.ipynb` | Free MotherDuck account. Optional: Earth Engine and BigQuery | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bhedquist-geo/geoai-data-pipelines/blob/main/geoai_motherduck_pipeline.ipynb) |
+| **C. Real data (Overture buildings)** | `geoai_overture_medallion_pipeline.ipynb` | DuckDB and an internet connection. No accounts, no tokens, no paid services | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bhedquist-geo/geoai-data-pipelines/blob/main/geoai_overture_medallion_pipeline.ipynb) |
+
+**Quick start:** open Option A in Colab and choose *Runtime > Run all*. For Option C, first uncomment the `pip install` line in the setup cell, run it, and restart the session, since it needs DuckDB 2.x.
+
+![Map from Option C: Overture building footprints by county around Kingsville, Texas](docs/overture_map.png)
+
+*Output from Option C: buildings by county in the study area around Kingsville, Texas, with a sample of building locations, from Overture Maps. © OpenStreetMap contributors, Overture Maps Foundation.*
 
 Start with Option A. Move to Option B when you want shared, cloud-hosted databases or a real Earth Engine / BigQuery export. Option C keeps the open-source-only rules of Option A but starts from real data: Overture Maps building footprints read from a public S3 bucket, with explicit quality gates in the silver layer.
 
@@ -61,8 +67,8 @@ The list below describes Option B (cloud). Option A covers the same bronze, silv
 
 | Part | Status |
 |---|---|
-| Option C: all cells (Overture notebook) | Run end to end on December 11, 2026, in Google Colab with DuckDB 2.0.1 (release 2026-11-18.0, Kingsville study area, 17,804 buildings, all 8 gates passed). Both failure tests run on December 12, 2026: `BREAK = "swap"` stopped silver at `inside_study_area` and `area_rows_reached`, and `BREAK = "nulls"` stopped it at `null_or_empty_geometry`, as designed. Needs DuckDB 2.x; not retested on 1.3.2 |
-| Option A: all cells (open DuckDB notebook) | Run end to end on December 10, 2026, in Google Colab, including the "Try your own town" section (Kingsville and Lubbock tested) |
+| Option C: all cells (Overture notebook) | Run end to end on December 14, 2026, in Google Colab with DuckDB 2.0.1 (release 2026-11-18.0, Kingsville study area, 17,804 buildings, all 8 gates passed, 0 unmatched between silver and gold). Both failure tests run on December 12, 2026: `BREAK = "swap"` stopped silver at `inside_study_area` and `area_rows_reached`, and `BREAK = "nulls"` stopped it at `null_or_empty_geometry`, as designed. Needs DuckDB 2.x; not retested on 1.3.2 |
+| Option A: all cells (open DuckDB notebook) | Run end to end on December 10, 2026, in Google Colab, including the "Try your own town" section (Kingsville and Lubbock tested). Rerun December 14, 2026, with DuckDB 1.3.2 |
 | Option B: MotherDuck steps (sections 3 to 6) | SQL run successfully on a MotherDuck account, October 2026 |
 | Option B: Python cells (connect, GeoParquet export, map) | Run end to end on December 10, 2026, in Google Colab with DuckDB 2.0.1 |
 | Option B: Earth Engine export (section 2) | Reference code only. Check against current Earth Engine docs |
@@ -76,7 +82,7 @@ County polygons (all three notebooks) come from a public GeoJSON file of US coun
 
 ## Credentials and privacy
 
-If you adapt this notebook to your own Earth Engine, BigQuery or MotherDuck accounts, keep your private information out of any public copy:
+If you adapt these notebooks to your own Earth Engine, BigQuery or MotherDuck accounts, keep your private information out of any public copy:
 
 - **Log in locally, never in the notebook.** Run `earthengine authenticate` and `gcloud auth application-default login` on your own computer, and set `motherduck_token` as an environment variable. These store credentials outside the repository.
 - **Never commit secrets.** That includes tokens, `.env` files, service-account JSON keys and database files. The included `.gitignore` blocks the common ones, but it is a safety net, not a guarantee.
